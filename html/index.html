@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="message-box">
+        <h1 id="welcome-message"></h1>
+
+        <a href="/private">Proceed to Admin</a>
+        <div>
+            <a href="/logout">Log Out</a>
+        </div>
+    </div>
+
+    <script>
+        const req = new XMLHttpRequest();
+
+        req.onreadystatechange = function () {
+            if (req.readyState === 4 && req.status === 200) {
+                const data = JSON.parse(req.responseText);
+
+                document.getElementById('welcome-message').innerText =
+                    'Welcome ' + data.user.username;
+            }
+        };
+
+        req.open("GET", "/user", true);
+        req.send();
+    </script>
+</body>
+</html>
+
